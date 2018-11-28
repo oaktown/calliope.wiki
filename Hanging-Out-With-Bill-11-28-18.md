@@ -159,4 +159,7 @@ what are we getting back from `gs.Users.Messages.List("me").Q("after: " + lastDa
 
 by not doing it channel-based, you're gonna get better control
 
-always return the zero-value or something
+always return the zero-value of something
+
+this is in a loop. you're gonna find multiple messages. this is why the channel existed: because of this loop. 
+or... 
