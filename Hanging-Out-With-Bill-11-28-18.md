@@ -119,4 +119,44 @@ so use go's switch. change it to this:
 	}
 ```
 
+## move a "temporary" declaration into the API
+
 you've hardcoded lastDate. is that always gonna be hardcoded? answer: no. is that gonna be passed in somewhere? we don't know yet; it's just to help ourselves right now by downloading only a few messages. in the future we're gonna try to download all the emails and probably have some sync where if we've already downloaded a bunch then we download only the new ones, but we don't know yet. 
+
+bill's suggestion: have us move lastDate into the function signature. philosophy: use the compilre to break your API
+
+in main, you can set different values for lastDate (even in tests if you need to validate stuff). 
+- i'm not a fan of writing an if clause for something that should never happen. i'd rather the program panic if it should. 
+
+now look how cool this just became. what we have here is a smell that went away because we don't have to pre-declare the variable.
+
+ok, let's talk about pageToken. is that something that should be passed in, too? i know you're experimenting but i'd rather you pass it in and at least this code will be cleaner. 
+
+```go
+r, err := req.Do()
+```
+this is bothering me. actually query and request and result.... we're going to change it around as part of this readability test. so now it's 
+```go
+	query := gs.Users.Messages.List("me").Q("after: " + lastDate)
+	
+	if pageToken != "" {
+		query.PageToken(pageToken)
+	}
+	result, err := query.Do()
+```
+
+while it's looping through millions of messages, as soon as one is put in, this other goroutine runs on it. 
+but it's hidden here. download could just do this 1 thing really well. bring it back and we can do all this concurrency work up there. we don't want these functions to do more than one thing at a time. 
+
+processing the messages. 
+
+```
+for _, m := range result.Messages[:6] {
+```
+why does it look like `[:6]` ? with `[a:b]`, you start at index a, and you go for the length of things you want, and so b is length + a. that's why it's six things with indices 0 to 5. 
+
+what are we getting back from `gs.Users.Messages.List("me").Q("after: " + lastDate)` ? might not be actual emails. so we're gonna call it msgInfo instead (we wondered if msgMetadata was right, or something else)
+
+by not doing it channel-based, you're gonna get better control
+
+always return the zero-value or something
