@@ -25,3 +25,5 @@ put your url in there and you'd see how your code has been transformed into docu
 so in those comments, use proper grammar and punctuation and everything. 
 golinter will create some standards around that
 
+let's talk about gopath 
+- the imports have github.com/org/proj
