@@ -27,3 +27,9 @@ golinter will create some standards around that
 
 let's talk about gopath 
 - the imports have github.com/org/proj
+- go to your gopath 
+- context: google has a single repo. 
+- src: where all your source has to be. pkg: every time you run go build, compiler goes through every single folder, every fold3re is a static library. pkg is a cache to speed up the build on the next run. bin is where things that get installed, or you use go get.
+- go get downloads the repo, clones it, and runs go install on it, which causes the bin folder to have binaries. 
+- you're supposed to put gopath/bin to your main path. whatever shell you're using, when you set your gopath, also add gopath/bin or other things won't work. TODO
+- 
