@@ -162,4 +162,8 @@ by not doing it channel-based, you're gonna get better control
 always return the zero-value of something
 
 this is in a loop. you're gonna find multiple messages. this is why the channel existed: because of this loop. 
-or... 
+
+json.MarshalIndent returns a slice of bytes 
+Do is returning a map of key-value pairs and we're turning that into a json document 
+
+what we should do is finish this package together. solid. concrete implementations of everything. 
