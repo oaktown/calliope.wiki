@@ -10,10 +10,18 @@ analysis tools
 golint
 VS Live Share - vscode extension
 
+We're looking at gmailservice
+
 Data Semantics
 - Should copies of this data go all over this program? Or should we have only one copy of the data? 
 - One of the first things I go over, for two days, in my classes.
 - We're using pointer semantics for our gmail service. We are saying 
 - Line 22 has a code smell: there is almost no reason to use the built-in function new. It's legacy: they had it in the beginning and cant get rid of it now, but i'd prefer we stay away from it. all it does is give a value and return its address. any time we're doing that construction, i want to do that construction just once, and do it using what i call our value semantics. i don't want to be using pointer semantics at all when doing this kind of construction. 
 - there's another thing that becomes important to me: you did contruction on line 24, then you set a field later on in the code. this is a bad practice: you did construction, but only partially. if we end up returning (which we're not here, but in general), we could return a partially initialized value. 
-- use a local variable for everything we need first
+- use a local variable for everything we need first and then construct it later.
+
+there's a godoc url online: godoc.org 
+put your url in there and you'd see how your code has been transformed into documentation
+so in those comments, use proper grammar and punctuation and everything. 
+golinter will create some standards around that
+
