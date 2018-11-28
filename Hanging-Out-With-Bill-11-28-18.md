@@ -55,3 +55,36 @@ don't gitignore the vendor folder! the dependencies are part of the source code 
 - we are used to using a package manager to lock versions and not checking in vendor. bill recommends not this.
 - one thing dep does for us is prune (automatically, we think)
 
+## everything in go is passed by value
+
+- there are two types of data: there's the value itself, but the address itself is data. 
+- everything is passed by value. there's no concept of a reference here. we just gotta keep that clear.
+- there's a class of types we call the reference types. map, channel, some others. they're reference types because their value has a pointer underneath that's sharing the larger data structure. we use our value semantics for those things, in other words everyone gets their own copy of their channel variable.... they get their own copy of the pointer, but the pointers all point to the same thing. 
+- ahahaha omg. it's like i'm making a bunch of copies of a sign, and everyone gets their own copy of the sign, but all the signs point to the same thing lol 
+
+the question is: is this a piece of data that everyone gets their own copy of, or should it be shared? 
+machines are very fast at copying data now. 
+what you have to ask yourself: this elasticsearchjson value, whatever it is, should everyone gt their own copy? or should it be shared? i don't now enough about the problem yet to give an answer. if you don't know enough, you always fall on the side of pointer semantics, because not everything technically can be copied. 
+- therefore, for now, use pointer semantics (until we find out that we should use value semantics). 
+- so have only one, and not ev3erybody gets their own copy; it's gonna be shared. 
+- even if it's read-only, the question "should everyone g3et their own copy" is still valid. we say no actually? because the q uestion is around mutation. if i mutate it, should the mutation be isolated just to me? or should it happen for everybody? we're drafting code here and we can decide later. 
+
+everything's mutable (unless you implement value-semantic mutation. if you've ever used append function, append gets its own slice value and returns an new copy of it. string mutations are that... you get an old string, you mutate it, you get a new string. but you'd have to implement that yourself.)
+
+the idea of download is get the gmail service and this channel. 
+are you planning to add more fields to the gmail service struct? answer: i don't think so. then: why do we have a type here? why not use gmail.service for now until we learn more? i think this is type pollution on gmailservice.go:15
+```
+// GmailService keeps state we need.
+type GmailService struct {
+	svc *gmail.Service
+}
+```
+we've all been taught to abstract and decouple as much as possible. i take the opposite approach. here we're going to not abstract unless we need to. 
+
+we're gonna stay away from object-oriented patterns here. we're gonna use functions, not methods. we're gonna ask ourselves what data needs functionality. 
+
+i love that download is a function and not a method. 
+
+we may not keep gmailservice. we don't know yet. 
+you've defined a type, defined a factory, now you're defining behavior on this type. if we got rid of the type and returned *gmail.Service, that's better than returning a client with methods on it. we think, for now. 
+
