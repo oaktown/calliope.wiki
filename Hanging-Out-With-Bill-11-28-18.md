@@ -118,3 +118,5 @@ so use go's switch. change it to this:
 		req = g.svc.Users.Messages.List("me").Q("after: " + lastDate)
 	}
 ```
+
+you've hardcoded lastDate. is that always gonna be hardcoded? answer: no. is that gonna be passed in somewhere? we don't know yet; it's just to help ourselves right now by downloading only a few messages. in the future we're gonna try to download all the emails and probably have some sync where if we've already downloaded a bunch then we download only the new ones, but we don't know yet. 
