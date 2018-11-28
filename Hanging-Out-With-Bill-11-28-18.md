@@ -88,3 +88,33 @@ i love that download is a function and not a method.
 we may not keep gmailservice. we don't know yet. 
 you've defined a type, defined a factory, now you're defining behavior on this type. if we got rid of the type and returned *gmail.Service, that's better than returning a client with methods on it. we think, for now. 
 
+some rules on declaring variables
+everything is initialized to its zero-value, unless specified otherwise. 
+there's unfortunately 12 ways to declare a variable in go lol. the primary reason is to keep the compiler simple. in order to do anything in column zero, you need a keyword. if you were gonna create a package-level variable, you need var. 
+
+if it's not gonna be set to the zero-value, use `lastDate := "2018/01/01"`. if it is zero-value, use `var pageToken string`
+wondering if `var req *gmail.UsersMessagesListCall` is too early. 
+
+```go
+	if lastDate == "" {
+		log.Println("Retrieving all messages.")
+		req = gs.Users.Messages.List("me")
+	} else {
+		log.Println("Retrieving messages starting on", lastDate)
+		req = g.svc.Users.Messages.List("me").Q("after: " + lastDate)
+	}
+```
+work really hard on not doing `else` clauses. try our best to stay away from `else`. here you're trying to set this request variable to one or the other which may be one of the few cases of else. 
+
+so use go's switch. change it to this: 
+
+```go
+	switch {
+	case lastDate == "":
+		log.Println("Retrieving all messages.")
+		req = gs.Users.Messages.List("me")
+	default:
+		log.Println("Retrieving messages starting on", lastDate)
+		req = g.svc.Users.Messages.List("me").Q("after: " + lastDate)
+	}
+```
