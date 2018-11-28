@@ -41,3 +41,17 @@ let's talk about gopath
 - all the imports should be like this. but the only way this is gonna work locally is to move everything into 
 - delete oaktown. now do `go get -x -u github.com/oaktown/calliope` where `-x` is like verbose. at the end i'tll do a clone. 
 - for an open source project, what you'll want to tell people is use go get. 
+
+for a new project, what i do is:
+- create a repo 
+- add a license file or readme
+- issue a go get and start working
+
+=)
+
+if you do just `go get` inside a folder, it'll grab everything
+
+don't gitignore the vendor folder! the dependencies are part of the source code of the project to reproduce the build. `dep ensure` should only be run by us. that's how we get reproducible builds in go. 
+- we are used to using a package manager to lock versions and not checking in vendor. bill recommends not this.
+- one thing dep does for us is prune (automatically, we think)
+
