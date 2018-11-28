@@ -32,4 +32,12 @@ let's talk about gopath
 - src: where all your source has to be. pkg: every time you run go build, compiler goes through every single folder, every fold3re is a static library. pkg is a cache to speed up the build on the next run. bin is where things that get installed, or you use go get.
 - go get downloads the repo, clones it, and runs go install on it, which causes the bin folder to have binaries. 
 - you're supposed to put gopath/bin to your main path. whatever shell you're using, when you set your gopath, also add gopath/bin or other things won't work. TODO
-- 
+- go get downloads repo by source based on entire url. 
+- src folder has a github.com. you can delete calliope sibling. do this: `go get -u github.com/oaktown/calliope` ... this is how people are going to get the project. now navigate inside github.com and you'll see oaktown. 
+- the `-u` says update (use it for the first time anyway)
+- you need to be working on this code base inside of src/github.com/oaktown/calliope
+- when you add an import, it's already a relative path to your gopath
+- to make sure everybody can build this, everything needs to be relative to your gopath. 
+- all the imports should be like this. but the only way this is gonna work locally is to move everything into 
+- delete oaktown. now do `go get -x -u github.com/oaktown/calliope` where `-x` is like verbose. at the end i'tll do a clone. 
+- for an open source project, what you'll want to tell people is use go get. 
